@@ -18,37 +18,6 @@ function TodoItem({todo, onToggle, onDelete}) {
   )
 }
 
-function TodoForm({onAdd}) {
-  const [info, setInfo] = useState("");
-
-  return (
-    <>
-      <input 
-        value={info}
-        onChange={(event) => setInfo(event.target.value)}
-        type='text'
-        placeholder='Enter a todo'
-      />
-
-      <button onClick={() => {onAdd()
-        if(info.trim !== "") {
-          setTodos([
-            ...todos, {
-              todo.id : Date.now(),
-              todo.text : info.trim(),
-              todo.completed : false
-
-            }
-          ])
-        }
-        setInfo("");
-      }}
-      >
-        Add
-      </button>
-    </>
-  )
-}
 
 function TodoList() {
   const [input, setInput] = useState(""); 
@@ -189,14 +158,6 @@ function TodoList() {
           todo={todo}
           onToggle={toggleTodo}
           onDelete={deleteTodo}
-        />
-      ))}
-
-      {filteredTodos.map((todo) => (
-        <TodoForm 
-          key={todo.id}
-          todo={todo}
-          onAdd={}
         />
       ))}
     </>
